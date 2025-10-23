@@ -1,3 +1,5 @@
+import { lazyReportBatch } from "../report";
+
 const originalFetch = window.fetch;
 
 function overwriteFetch(){
@@ -18,6 +20,7 @@ function overwriteFetch(){
             reportData.status = data.status;
             reportData.success = data.ok;
             // 发送数据
+            lazyReportBatch(reportData);
             return res;
         }).catch((err) => {
             const endTime = Date.now();
@@ -26,6 +29,7 @@ function overwriteFetch(){
             reportData.status = 0;
             reportData.success = false;
             // 发送数据
+            lazyReportBatch(reportData);
         });
     }
 }

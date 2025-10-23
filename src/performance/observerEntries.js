@@ -1,6 +1,8 @@
 /**
  * 前端静态资源的统计
  */
+import { lazyReportBatch } from "../report";
+
 export default function observerEntries(){
     // 页面加载完毕，调用 observerEvent
     if(document.readyState === 'complete'){
@@ -39,6 +41,7 @@ export function observerEvent(){
             }
 
             // 发送数据 todo
+            lazyReportBatch(reportData);
         }
     }
 

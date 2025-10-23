@@ -1,6 +1,8 @@
-export const originalProto = XMLHttpRequest.prototype;
-export const originalSend = originalProto.send;
-export const originalOpen = originalProto.open;
+import { lazyReportBatch } from "../report";
+
+const originalProto = XMLHttpRequest.prototype;
+const originalSend = originalProto.send;
+const originalOpen = originalProto.open;
 
 function overwriteOpenAndSend(){
     originalProto.open = function newOpen(...args){
@@ -26,8 +28,8 @@ function overwriteOpenAndSend(){
                 success: status >= 200 && status < 300,
                 subType: 'xhr'
             }
-            // 发送数据 todo
-
+            // 发送数据
+            lazyReportBatch(reportData);
             this.removeEventListener('loaded', onLoaded, true);
         }
 

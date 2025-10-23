@@ -1,6 +1,7 @@
 /**
  * 统计 FP 的时间
  */
+import { lazyReportBatch } from "../report";
 
 function observerPaint(){
 
@@ -17,7 +18,8 @@ function observerPaint(){
                     pageUrl: window.location.href
                 }
 
-                // 发送数据 todo
+                // 发送数据
+                lazyReportBatch(reportData);
             }
         }
     }

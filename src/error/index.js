@@ -1,3 +1,5 @@
+import { lazyReportBatch } from "../report";
+
 export default function error(){
     // 捕获资源加载失败的错误：css, js, img
     window.addEventListener("error", (e) => {
@@ -16,6 +18,7 @@ export default function error(){
                 paths: e.path
             }
             // 发送数据
+            lazyReportBatch(reportData);
         }
     }, true);
 
@@ -33,6 +36,7 @@ export default function error(){
             startTime: performance.now()
         }
         // 发送数据
+        lazyReportBatch(reportData);
     }
 
     // 捕获 promise, async / await 错误
@@ -45,5 +49,6 @@ export default function error(){
             startTime: performance.now()
         }
         // 发送数据
-    });
+        lazyReportBatch(reportData);
+    }, true);
 }

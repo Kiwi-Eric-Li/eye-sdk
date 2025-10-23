@@ -1,5 +1,5 @@
 const config = {
-    url: 'http://127.0.0.1:8000/api',
+    url: '',    // 上报后端接口地址
     projectName: 'eye-sdk',
     isImageUpload: false,
     batchSize: 5

@@ -10,7 +10,7 @@ export function addCache(data){
 }
 
 export function clearCache(){
-    cache = [];
+    cache.length = 0;
 }
 
 
